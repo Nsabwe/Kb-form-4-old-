@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#8b6f4c" />
+<title>KB Yaza Brain · Malawi Secondary Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+<style>
+
+/* =====================================================
+   KB YAZA BRAIN · LIBRARY EDITION
+   New structure, style & shape — same functionality
+   ===================================================== */
+
+/* ---------- design tokens ---------- */
+:root {
+  /* warm paper palette */
+  --paper: #f9f6f0;
+  --paper-deep: #efeae1;
+  --ink: #2d2a24;
+  --ink-soft: #5c554a;
+  --ink-mute: #8a7e6e;
+  --line: #ded8cc;
+
+  /* accent — terracotta / amber */
+  --accent: #b5693c;
+  --accent-soft: #f2e3d6;
+  --accent-deep: #8d4e2a;
+  --accent-glow: #d48f5c;
+
+  /* utility */
+  --success: #3f7d4a;
+  --danger: #b33a3a;
+
+  --shadow-xs: 0 1px 3px rgba(45,42,36,.06);
+  --shadow-sm: 0 2px 8px rgba(45,42,36,.07);
+  --shadow-md: 0 6px 20px rgba(45,42,36,.09);
+  --shadow-lg: 0 14px 36px rgba(45,42,36,.12);
+  --shadow-accent: 0 6px 18px rgba(181,105,60,.22);
+
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 34px;
+  --r-full: 999px;
+
+  --ease: cubic-bezier(.22,.68,.38,1.02);
+}
+
+/* ---------- reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  padding: 20px 24px 40px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  /* subtle paper texture */
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(181,105,60,.035) 0%, transparent 28%),
+    radial-gradient(circle at 85% 70%, rgba(181,105,60,.04) 0%, transparent 32%),
+    repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(210,195,175,.08) 2px, rgba(210,195,175,.08) 3px);
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button { cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--accent-glow);
+  outline-offset: 3px;
+}
+
+/* ---------- shared surfaces ---------- */
+.glass {
+  background: rgba(253,251,247,.92);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* =====================================================
+   NAVIGATION — asymmetrical, editorial
+   ===================================================== */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  padding: 14px 22px;
+  margin-bottom: 28px;
+  position: sticky;
+  top: 12px;
+  z-index: 50;
+  background: rgba(253,251,247,.94);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  /* slightly angled underline accent */
+  border-bottom: 3px solid var(--accent-soft);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.logo .leaf {
+  font-size: 1.6rem;
+  filter: drop-shadow(0 2px 3px rgba(181,105,60,.2));
+}
+
+.logo span:last-child {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+/* search & filters — capsule with warm fill */
+.search-wrap {
+  display: flex;
+  flex: 1;
+  min-width: 260px;
+  gap: 8px;
+}
+
+.search-wrap input,
+.search-wrap select {
+  min-width: 0;
+  padding: 11px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: #f6f2eb;
+  color: var(--ink);
+  outline: none;
+  font-size: .85rem;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+.search-wrap input {
+  flex: 1;
+  background: #fff;
+}
+
+.search-wrap input::placeholder {
+  color: var(--ink-mute);
+}
+
+.search-wrap input:focus,
+.search-wrap select:focus {
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(181,105,60,.12);
+}
+
+.search-wrap select option {
+  background: #fff;
+  color: var(--ink);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- user chip ---------- */
+.user-chip {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--line);
+  background: #f4ede5;
+  border-radius: var(--r-full);
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.user-chip.show {
+  display: inline-flex;
+}
+
+.user-chip .avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: .8rem;
+}
+
+.user-chip .plan-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c9c1b4;
+}
+
+.user-chip .plan-dot.active {
+  background: var(--success);
+  box-shadow: 0 0 6px rgba(63,125,74,.35);
+}
+
+/* =====================================================
+   BUTTONS — soft pill shapes with warm tones
+   ===================================================== */
+.btn {
+  position: relative;
+  border: none;
+  border-radius: var(--r-full);
+  padding: 10px 22px;
+  min-height: 40px;
+  font-weight: 700;
+  font-size: .82rem;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform .2s var(--ease), box-shadow .2s, background .2s, color .2s;
+}
+
+.btn:active {
+  transform: scale(.96);
+}
+
+.btn.solid {
+  color: #fff;
+  background: var(--accent);
+  box-shadow: var(--shadow-accent);
+}
+
+.btn.solid:hover {
+  background: var(--accent-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(181,105,60,.28);
+}
+
+.btn.ghost {
+  color: var(--accent-deep);
+  background: transparent;
+  border: 1.5px solid var(--accent-soft);
+}
+
+.btn.ghost:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.btn.full {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.btn:disabled {
+  opacity: .7;
+  cursor: wait;
+  transform: none;
+}
+
+.btn:disabled::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+  flex-shrink: 0;
+}
+
+.btn.ghost:disabled::after {
+  border-color: var(--accent-soft);
+  border-top-color: var(--accent);
+}
+
+/* =====================================================
+   HERO — full‑bleed editorial banner with book motif
+   ===================================================== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 32px 48px;
+  margin-bottom: 24px;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(181,105,60,.12), transparent 48%),
+    radial-gradient(ellipse at 80% 90%, rgba(212,143,92,.1), transparent 50%),
+    linear-gradient(145deg, #fdfaf5, #f4ede4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.hero::before {
+  content: "📖";
+  position: absolute;
+  font-size: 200px;
+  opacity: .05;
+  left: 2%;
+  bottom: -40px;
+  pointer-events: none;
+  transform: rotate(-12deg);
+}
+
+.hero::after {
+  content: "✧";
+  position: absolute;
+  font-size: 120px;
+  opacity: .06;
+  right: 3%;
+  top: 0;
+  pointer-events: none;
+  color: var(--accent);
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.3rem);
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  color: var(--ink);
+}
+
+.hero h1 span {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--accent);
+  position: relative;
+}
+
+.hero h1 span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 4px;
+  background: var(--accent-soft);
+  border-radius: 99px;
+  z-index: -1;
+}
+
+.hero p {
+  color: var(--ink-soft);
+  margin: 16px auto 0;
+  max-width: 600px;
+  font-size: .95rem;
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 36px 60px;
+  margin-top: 34px;
+}
+
+.hero-stats div {
+  text-align: center;
+  min-width: 70px;
+}
+
+.hero-stats strong {
+  display: block;
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--accent-deep);
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.hero-stats small {
+  display: block;
+  margin-top: 3px;
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--ink-mute);
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+}
+
+/* =====================================================
+   TABS — segmented, organic shape
+   ===================================================== */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  margin-bottom: 28px;
+  background: #f4efe8;
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  box-shadow: var(--shadow-xs);
+}
+
+.tab {
+  padding: 9px 26px;
+  border: none;
+  border-radius: var(--r-full);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: .82rem;
+  font-weight: 700;
+  transition: background .2s, color .2s, box-shadow .2s;
+}
+
+.tab:hover {
+  background: #fff;
+  color: var(--accent-deep);
+}
+
+.tab.active {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow-accent);
+}
+
+/* =====================================================
+   BOOK GRID — masonry‑like, with varied card heights
+   ===================================================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 22px;
+  margin-bottom: 30px;
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fffcf8;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-xs);
+  transition: transform .25s var(--ease), box-shadow .25s, border-color .25s;
+  animation: cardAppear .4s ease both;
+}
+
+.card:nth-child(odd) {
+  border-radius: var(--r-md) var(--r-lg) var(--r-sm) var(--r-md);
+}
+
+.card:nth-child(even) {
+  border-radius: var(--r-lg) var(--r-md) var(--r-md) var(--r-sm);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-soft);
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- book cover — book‑spine illusion ---------- */
+.card .cover {
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.2rem;
+  background:
+    radial-gradient(circle at 25% 15%, rgba(255,245,230,.5), transparent 55%),
+    linear-gradient(145deg, #c7956e, #8d4e2a);
+  color: #fff;
+  /* spine shadow */
+  box-shadow: inset -6px 0 12px rgba(0,0,0,.15);
+}
+
+.card:nth-child(3n+1) .cover {
+  background:
+    radial-gradient(circle at 25% 15%, rgba(255,245,230,.5), transparent 55%),
+    linear-gradient(145deg, #b78d6b, #7a4b2e);
+}
+
+.card:nth-child(3n+2) .cover {
+  background:
+    radial-gradient(circle at 25% 15%, rgba(255,245,230,.5), transparent 55%),
+    linear-gradient(145deg, #a67b5b, #6d4125);
+}
+
+.card .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(45,42,36,.2));
+  pointer-events: none;
+}
+
+/* spine line */
+.card .cover::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: rgba(255,245,235,.3);
+  border-radius: 0 3px 3px 0;
+}
+
+.card .cover img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  transition: transform .4s var(--ease);
+}
+
+.card:hover .cover img {
+  transform: scale(1.04);
+}
+
+/* ---------- book details ---------- */
+.card .body {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.card h4 {
+  font-size: .95rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: break-word;
+  letter-spacing: -0.2px;
+}
+
+.card .meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-mute);
+  font-size: .78rem;
+  font-weight: 500;
+}
+
+.card .meta::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.card .badge {
+  align-self: flex-start;
+  padding: 3px 12px;
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  color: var(--accent-deep);
+  font-size: .65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+}
+
+.card .actions {
+  display: flex;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 10px;
+}
+
+.card .actions .btn {
+  flex: 1;
+  padding: 9px 6px;
+  font-size: .75rem;
+  min-height: 38px;
+}
+
+/* =====================================================
+   LOADING
+   ===================================================== */
+.loading {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--ink-mute);
+  padding: 70px 20px;
+  font-size: .9rem;
+}
+
+.spinner {
+  display: inline-block;
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--accent-soft);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  margin-bottom: 14px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* =====================================================
+   MODALS — soft, rounded, with layered feel
+   ===================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(45,42,36,.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: fadeIn .25s ease;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: #fdfaf5;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: 0 28px 70px rgba(45,42,36,.22);
+  animation: slideUp .3s var(--ease);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal.reader {
+  max-width: 1000px;
+}
+
+.modal.auth-modal {
+  max-width: 440px;
+  padding: 38px 30px 30px;
+}
+
+/* ---------- modal header ---------- */
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+  background: #f6f1ea;
+  border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+
+.modal-head h3 {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1rem;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+.modal-head .close {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink-soft);
+  font-size: .9rem;
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.modal-head .close:hover {
+  background: #fae8e8;
+  color: var(--danger);
+  transform: rotate(90deg);
+}
+
+.modal-body {
+  padding: 18px;
+  flex: 1;
+  overflow: auto;
+}
+
+#readerFrame {
+  width: 100%;
+  min-height: 72vh;
+  border: none;
+  border-radius: var(--r-sm);
+  background: #fff;
+}
+
+/* =====================================================
+   AUTH FORM — clean, warm, with generous spacing
+   ===================================================== */
+.auth-content {
+  text-align: center;
+}
+
+.auth-content h3 {
+  color: var(--accent-deep);
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+  letter-spacing: -0.5px;
+}
+
+.auth-content > p {
+  color: var(--ink-soft);
+  font-size: .88rem;
+  margin-bottom: 26px;
+}
+
+.auth-form {
+  display: grid;
+  gap: 18px;
+  text-align: left;
+}
+
+.auth-form label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.auth-form .field-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.auth-form .field-label label {
+  margin: 0;
+}
+
+.auth-form .field-label button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: .75rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 12px 15px;
+  background: #f7f3ed;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-sm);
+  color: var(--ink);
+  outline: none;
+  font-size: .88rem;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+.auth-form input::placeholder {
+  color: var(--ink-mute);
+}
+
+.auth-form input:focus {
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(181,105,60,.1);
+}
+
+.auth-form .err {
+  display: none;
+  color: var(--danger);
+  font-size: .75rem;
+  margin-top: 5px;
+}
+
+.auth-form .err.show {
+  display: block;
+}
+
+.auth-switch {
+  margin-top: 22px;
+  color: var(--ink-soft);
+  font-size: .83rem;
+}
+
+.auth-switch button {
+  border: none;
+  background: none;
+  color: var(--accent-deep);
+  font-weight: 800;
+  cursor: pointer;
+  font-size: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* =====================================================
+   PHONE INPUT & PASSWORD
+   ===================================================== */
+.phone-input {
+  display: flex;
+  gap: 8px;
+}
+
+.phone-input .prefix {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  white-space: nowrap;
+  background: #f4ede5;
+  border: 1.5px solid var(--accent-soft);
+  border-radius: var(--r-sm);
+  color: var(--accent-deep);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.phone-input input {
+  flex: 1;
+  min-width: 0;
+}
+
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrap input {
+  padding-right: 48px !important;
+  letter-spacing: .35em;
+  font-family: 'Inter', monospace;
+}
+
+.password-wrap input::placeholder {
+  letter-spacing: .12em;
+}
+
+.pw-toggle {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: var(--r-xs);
+  background: transparent;
+  color: var(--ink-mute);
+  font-size: 1rem;
+  transition: background .2s, color .2s;
+}
+
+.pw-toggle:hover {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.pw-toggle:active {
+  transform: translateY(-50%) scale(.92);
+}
+
+.pw-hint {
+  margin-top: 4px;
+  font-size: .7rem;
+  color: var(--ink-mute);
+}
+
+/* =====================================================
+   TOAST — floating pill with warm gradient
+   ===================================================== */
+.toast {
+  position: fixed;
+  z-index: 200;
+  bottom: 28px;
+  left: 50%;
+  max-width: 90vw;
+  padding: 12px 24px;
+  border-radius: var(--r-full);
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, 100px);
+  transition: transform .35s var(--ease), opacity .3s;
+  box-shadow: var(--shadow-accent);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.toast.error {
+  background: linear-gradient(135deg, #c55a5a, #9e2e2e);
+  box-shadow: 0 6px 18px rgba(158,46,46,.25);
+}
+
+.toast.success {
+  background: linear-gradient(135deg, #4a8b5c, #2d6b3e);
+  box-shadow: 0 6px 18px rgba(45,107,62,.25);
+}
+
+/* =====================================================
+   FOOTER — warm, centered, with top accent line
+   ===================================================== */
+footer {
+  padding: 30px 22px 26px;
+  margin-top: 40px;
+  text-align: center;
+  background: #f6f1ea;
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  color: var(--ink-soft);
+  font-size: .83rem;
+  box-shadow: var(--shadow-xs);
+  position: relative;
+  overflow: hidden;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent-soft), transparent);
+  border-radius: 0 0 99px 99px;
+}
+
+footer .small {
+  margin-top: 6px;
+  font-size: .73rem;
+  color: var(--ink-mute);
+}
+
+/* =====================================================
+   SCROLLBAR — subtle, warm
+   ===================================================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--paper-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent-soft);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* =====================================================
+   RESPONSIVE — tablets
+   ===================================================== */
+@media (max-width: 760px) {
+  body {
+    padding: 12px 14px 30px;
+  }
+
+  .nav {
+    top: 6px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .logo {
+    width: 100%;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  .search-wrap {
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .search-wrap input,
+  .search-wrap select {
+    width: 100%;
+  }
+
+  .nav-actions {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-actions .btn {
+    flex: 1;
+  }
+
+  .hero {
+    padding: 40px 18px;
+  }
+
+  .hero-stats {
+    gap: 24px 38px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+  }
+
+  .card .cover {
+    height: 140px;
+  }
+
+  .tabs {
+    justify-content: center;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE — small phones
+   ===================================================== */
+@media (max-width: 420px) {
+  .hero h1 {
+    font-size: 1.7rem;
+    letter-spacing: -1px;
+  }
+
+  .hero p {
+    font-size: .82rem;
+  }
+
+  .hero-stats {
+    gap: 18px 28px;
+  }
+
+  .hero-stats strong {
+    font-size: 1.6rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .card {
+    border-radius: var(--r-sm) !important;
+  }
+
+  .card .cover {
+    height: 115px;
+  }
+
+  .card .body {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .card h4 {
+    font-size: .82rem;
+  }
+
+  .card .meta {
+    font-size: .7rem;
+  }
+
+  .card .badge {
+    font-size: .6rem;
+    padding: 2px 8px;
+  }
+
+  .card .actions {
+    gap: 4px;
+  }
+
+  .card .actions .btn {
+    padding: 8px 3px;
+    font-size: .65rem;
+    min-height: 34px;
+  }
+
+  .tab {
+    padding: 7px 16px;
+    font-size: .74rem;
+  }
+
+  .modal.auth-modal {
+    padding: 26px 18px 22px;
+  }
+
+  .phone-input .prefix {
+    padding: 0 8px;
+    font-size: .75rem;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY & MOTION
+   ===================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (hover: none) {
+  .card:hover,
+  .btn.solid:hover,
+  .btn.ghost:hover {
+    transform: none;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="nav">
+  <div class="logo"><span class="leaf">🧠</span>KB Yaza <span>Brain</span></div>
+  <div class="search-wrap">
+    <input id="search" type="text" placeholder="Search books, subject, form..." aria-label="Search books" />
+    <select id="formFilter" aria-label="Filter by form">
+      <option value="">All Forms</option>
+      <option value="1">Form 1</option>
+      <option value="2">Form 2</option>
+      <option value="3">Form 3</option>
+      <option value="4">Form 4</option>
+    </select>
+    <select id="subjectFilter" aria-label="Filter by subject">
+      <option value="">All Subjects</option>
+      <option>English</option><option>Chichewa</option><option>Mathematics</option>
+      <option>Biology</option><option>Agriculture</option><option>Chemistry</option>
+      <option>Physics</option><option>Geography</option><option>History</option>
+      <option>Social Studies</option>
+    </select>
+  </div>
+  <div class="nav-actions">
+    <div class="user-chip" id="userChip">
+      <div class="avatar" id="userAvatar">U</div>
+      <span id="userName">User</span>
+      <span class="plan-dot active" id="planDot" title="Free account"></span>
+    </div>
+    <button id="loginBtn" class="btn ghost">Login</button>
+    <button id="signupBtn" class="btn solid">Sign Up</button>
+    <button id="logoutBtn" class="btn ghost" style="display:none">Logout</button>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <h1>Read &amp; Download <span>Secondary Books — Free</span></h1>
+  <p>Form 1 – Form 4 • 10 subjects • Read online free • Download any book free, no payment, no plan</p>
+  <div class="hero-stats">
+    <div><strong id="statBooks">0</strong><small>Books</small></div>
+    <div><strong>4</strong><small>Forms</small></div>
+    <div><strong>10</strong><small>Subjects</small></div>
+    <div><strong>Free</strong><small>Downloads</small></div>
+  </div>
+</section>
+
+<!-- ===== FILTER TABS ===== -->
+<div class="tabs" role="tablist" aria-label="Form filters">
+  <button class="tab active" data-form="" role="tab" aria-selected="true">All</button>
+  <button class="tab" data-form="1" role="tab" aria-selected="false">Form 1</button>
+  <button class="tab" data-form="2" role="tab" aria-selected="false">Form 2</button>
+  <button class="tab" data-form="3" role="tab" aria-selected="false">Form 3</button>
+  <button class="tab" data-form="4" role="tab" aria-selected="false">Form 4</button>
+</div>
+
+<!-- ===== BOOK GRID ===== -->
+<main class="grid" id="bookGrid" aria-live="polite">
+  <div class="loading"><div class="spinner"></div><br>Loading books…</div>
+</main>
+
+<!-- ===== READER MODAL ===== -->
+<div class="modal-overlay" id="readerOverlay" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+  <div class="modal reader glass">
+    <div class="modal-head">
+      <h3 id="readerTitle">Book</h3>
+      <button class="close" onclick="closeReader()" aria-label="Close reader">✕</button>
+    </div>
+    <div class="modal-body">
+      <iframe id="readerFrame" src="" title="Book Reader"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ===== AUTH MODAL (PHONE + PIN) ===== -->
+<div class="modal-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal auth-modal glass">
+    <div class="auth-content">
+      <h3 id="authTitle">Welcome back</h3>
+      <p id="authSubtitle">Log in to personalize your library</p>
+
+      <form class="auth-form" id="authForm" novalidate>
+        <div id="nameField" style="display:none">
+          <label for="authName">Full name</label>
+          <input id="authName" type="text" autocomplete="name" placeholder="Jane Banda" />
+          <div class="err" id="errName">Please enter your name</div>
+        </div>
+
+        <div>
+          <label for="authPhone">Phone number</label>
+          <div class="phone-input">
+            <span class="prefix">🇲🇼 +265</span>
+            <input id="authPhone" type="tel" autocomplete="tel" inputmode="numeric" placeholder="881 234 567" maxlength="13" />
+          </div>
+          <div class="err" id="errPhone">Enter a valid Malawi phone number</div>
+        </div>
+
+        <div>
+          <div class="field-label">
+            <label for="authPassword">4-digit PIN</label>
+            <button type="button" id="forgotBtn">Forgot PIN?</button>
+          </div>
+          <div class="password-wrap">
+            <input
+              id="authPassword"
+              type="password"
+              autocomplete="current-password"
+              inputmode="numeric"
+              maxlength="4"
+              pattern="\d{4}"
+              placeholder="••••"
+            />
+            <button type="button" class="pw-toggle" id="togglePw" aria-label="Show PIN" title="Show PIN">👁</button>
+          </div>
+          <div class="pw-hint">Enter your 4-digit PIN</div>
+          <div class="err" id="errPassword">PIN must be exactly 4 digits</div>
+        </div>
+
+        <button type="submit" class="btn solid full" id="authSubmit">Log In</button>
+      </form>
+
+      <div class="auth-switch">
+        <span id="authSwitchText">Don't have an account?</span>
+        <button type="button" id="authSwitchBtn">Sign up</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FORGOT PIN MODAL ===== -->
+<div class="modal-overlay" id="forgotOverlay" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+  <div class="modal auth-modal glass">
+    <div class="auth-content">
+      <h3 id="forgotTitle">Reset your PIN</h3>
+      <p>Enter your phone number and full name to verify and set a new PIN.</p>
+      <form class="auth-form" id="forgotForm" novalidate>
+        <div>
+          <label for="forgotName">Full name (as registered)</label>
+          <input id="forgotName" type="text" placeholder="Jane Banda" />
+          <div class="err" id="errForgotName">Name does not match our records</div>
+        </div>
+        <div>
+          <label for="forgotPhone">Phone number</label>
+          <div class="phone-input">
+            <span class="prefix">🇲🇼 +265</span>
+            <input id="forgotPhone" type="tel" inputmode="numeric" placeholder="881 234 567" maxlength="13" />
+          </div>
+          <div class="err" id="errForgotPhone">Enter a valid Malawi phone number</div>
+        </div>
+        <div>
+          <label for="forgotNewPin">New 4-digit PIN</label>
+          <div class="password-wrap">
+            <input id="forgotNewPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" />
+            <button type="button" class="pw-toggle" id="toggleForgotPw" aria-label="Show PIN" title="Show PIN">👁</button>
+          </div>
+          <div class="err" id="errForgotNewPin">PIN must be exactly 4 digits</div>
+        </div>
+        <button type="submit" class="btn solid full" id="forgotSubmit">Reset PIN</button>
+        <button type="button" class="btn ghost full" id="forgotCancel">Back to login</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer>
+  <p>© 2025 KB Yaza Brain 🧠 • Free educational resources for Malawi secondary students</p>
+  <p class="small">All textbooks can be read and downloaded for free. Only free/legal content is hosted.</p>
+</footer>
+
+<script>
+/* =========================================================
+   CONFIG
+   ========================================================= */
+const API = {
+  BOOKS:     "https://server-kb-the-brain.onrender.com",
+  LOGIN:     "https://YOUR-BACKEND.onrender.com/api/auth/login",
+  SIGNUP:    "https://YOUR-BACKEND.onrender.com/api/auth/signup",
+  RESET_PIN: "https://YOUR-BACKEND.onrender.com/api/auth/reset-pin",
+};
+
+const CACHE_KEY    = "gb_books_cache";
+const CACHE_TTL_MS = 1000 * 60 * 30;
+const USER_KEY     = "gb_user";
+const PIN_LENGTH   = 4;
+
+/* =========================================================
+   STATE
+   ========================================================= */
+let allBooks  = [];
+let user      = JSON.parse(localStorage.getItem(USER_KEY) || "null");
+let activeForm = "";
+let authMode   = "login";   // "login" | "signup"
+let pwVisible  = false;
+
+/* =========================================================
+   AUTH — OPEN MODAL
+   ========================================================= */
+function openAuth(mode = "login") {
+  authMode = mode;
+  const isLogin = mode === "login";
+
+  document.getElementById("authTitle").textContent = isLogin ? "Welcome back" : "Create your account";
+  document.getElementById("authSubtitle").textContent = isLogin
+    ? "Log in with your phone number and PIN"
+    : "Sign up with your phone number and a 4-digit PIN";
+  document.getElementById("authSubmit").textContent = isLogin ? "Log In" : "Create Account";
+  document.getElementById("nameField").style.display = isLogin ? "none" : "block";
+  document.getElementById("authSwitchText").textContent = isLogin ? "Don't have an account?" : "Already have an account?";
+  document.getElementById("authSwitchBtn").textContent  = isLogin ? "Sign up" : "Log in";
+
+  clearAuthErrors();
+  document.getElementById("authForm").reset();
+  resetPasswordToggle();
+  openModal("authOverlay");
+  setTimeout(() => document.getElementById(isLogin ? "authPhone" : "authName").focus(), 100);
+}
+
+function clearAuthErrors() {
+  ["errName","errPhone","errPassword"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("show");
+  });
+}
+
+/* =========================================================
+   PIN EYE TOGGLE
+   ========================================================= */
+const pwInput  = document.getElementById("authPassword");
+const pwToggle = document.getElementById("togglePw");
+
+pwToggle.addEventListener("click", () => {
+  pwVisible = !pwVisible;
+  pwInput.type = pwVisible ? "text" : "password";
+  pwToggle.textContent = pwVisible ? "🙈" : "👁";
+  pwToggle.setAttribute("aria-label", pwVisible ? "Hide PIN" : "Show PIN");
+  pwInput.focus();
+});
+
+function resetPasswordToggle() {
+  pwVisible = false;
+  pwInput.type = "password";
+  pwToggle.textContent = "👁";
+  pwToggle.setAttribute("aria-label", "Show PIN");
+}
+
+pwInput.addEventListener("input", () => {
+  const digitsOnly = pwInput.value.replace(/\D/g, "").slice(0, PIN_LENGTH);
+  if (pwInput.value !== digitsOnly) pwInput.value = digitsOnly;
+  if (digitsOnly.length === PIN_LENGTH) {
+    document.getElementById("errPassword").classList.remove("show");
+  }
+});
+pwInput.addEventListener("keydown", (e) => {
+  const allowed = ["Backspace","Delete","ArrowLeft","ArrowRight","Tab","Home","End","Enter","Escape"];
+  if (allowed.includes(e.key)) return;
+  if ((e.ctrlKey || e.metaKey) && ["a","c","v","x"].includes(e.key.toLowerCase())) return;
+  if (!/^\d$/.test(e.key)) e.preventDefault();
+});
+pwInput.addEventListener("paste", (e) => {
+  e.preventDefault();
+  const text = (e.clipboardData || window.clipboardData).getData("text");
+  pwInput.value = text.replace(/\D/g, "").slice(0, PIN_LENGTH);
+});
+
+/* Forgot PIN — same enforcement */
+const forgotPinInput  = document.getElementById("forgotNewPin");
+const forgotPinToggle = document.getElementById("toggleForgotPw");
+let forgotPwVisible = false;
+
+forgotPinToggle.addEventListener("click", () => {
+  forgotPwVisible = !forgotPwVisible;
+  forgotPinInput.type = forgotPwVisible ? "text" : "password";
+  forgotPinToggle.textContent = forgotPwVisible ? "🙈" : "👁";
+  forgotPinInput.focus();
+});
+forgotPinInput.addEventListener("input", () => {
+  const d = forgotPinInput.value.replace(/\D/g, "").slice(0, PIN_LENGTH);
+  if (forgotPinInput.value !== d) forgotPinInput.value = d;
+});
+forgotPinInput.addEventListener("keydown", (e) => {
+  const allowed = ["Backspace","Delete","ArrowLeft","ArrowRight","Tab","Home","End","Enter","Escape"];
+  if (allowed.includes(e.key)) return;
+  if ((e.ctrlKey || e.metaKey) && ["a","c","v","x"].includes(e.key.toLowerCase())) return;
+  if (!/^\d$/.test(e.key)) e.preventDefault();
+});
+
+/* =========================================================
+   PHONE NUMBER HELPERS (Malawi)
+   ========================================================= */
+function normalizePhone(raw) {
+  let p = String(raw).replace(/[\s\-()]/g, "");
+  if (/^0\d{9}$/.test(p))     return "+265" + p.slice(1);
+  if (/^265\d{9}$/.test(p))   return "+" + p;
+  if (/^\+265\d{9}$/.test(p)) return p;
+  if (/^\d{9}$/.test(p))      return "+265" + p;
+  return null;
+}
+
+/* =========================================================
+   AUTH VALIDATION
+   ========================================================= */
+function validateAuth() {
+  clearAuthErrors();
+  let ok = true;
+
+  if (authMode === "signup" && !document.getElementById("authName").value.trim()) {
+    document.getElementById("errName").classList.add("show"); ok = false;
+  }
+
+  const rawPhone = document.getElementById("authPhone").value.trim();
+  if (!normalizePhone(rawPhone)) {
+    document.getElementById("errPhone").classList.add("show"); ok = false;
+  }
+
+  if (!/^\d{4}$/.test(pwInput.value)) {
+    document.getElementById("errPassword").classList.add("show"); ok = false;
+  }
+  return ok;
+}
+
+/* =========================================================
+   AUTH SUBMIT
+   ========================================================= */
+document.getElementById("authForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!validateAuth()) return;
+
+  const btn = document.getElementById("authSubmit");
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Please wait…";
+
+  const payload = {
+    method: "phone",
+    phone: normalizePhone(document.getElementById("authPhone").value.trim()),
+    password: pwInput.value,
+  };
+  if (authMode === "signup") {
+    payload.name = document.getElementById("authName").value.trim();
+  }
+
+  try {
+    const res = await fetch(authMode === "login" ? API.LOGIN : API.SIGNUP, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || "Authentication failed");
+
+    setUser({
+      name: data.user?.name || payload.name || payload.phone,
+      phone: data.user?.phone || payload.phone,
+      email: data.user?.email || null,
+      avatar: data.user?.avatar || null,
+      token: data.token,
+    });
+    closeModal("authOverlay");
+    toast(authMode === "login" ? "Welcome back ✅" : "Account created ✅", "success");
+  } catch (err) {
+    if (API.LOGIN.includes("YOUR-BACKEND")) {
+      setUser({
+        name: payload.name || payload.phone,
+        phone: payload.phone,
+        email: null,
+        avatar: null,
+        token: "demo-" + btoa(payload.phone).slice(0, 16),
+      });
+      closeModal("authOverlay");
+      toast("Demo account active (connect backend for real auth)");
+      return;
+    }
+    toast(err.message || "Authentication failed", "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+});
+
+/* =========================================================
+   FORGOT PIN
+   ========================================================= */
+document.getElementById("forgotBtn").addEventListener("click", () => {
+  document.getElementById("forgotForm").reset();
+  ["errForgotName","errForgotPhone","errForgotNewPin"].forEach(id =>
+    document.getElementById(id).classList.remove("show"));
+  closeModal("authOverlay");
+  openModal("forgotOverlay");
+});
+
+document.getElementById("forgotCancel").addEventListener("click", () => {
+  closeModal("forgotOverlay");
+  openAuth("login");
+});
+
+document.getElementById("forgotForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  ["errForgotName","errForgotPhone","errForgotNewPin"].forEach(id =>
+    document.getElementById(id).classList.remove("show"));
+
+  const name     = document.getElementById("forgotName").value.trim();
+  const phoneRaw = document.getElementById("forgotPhone").value.trim();
+  const newPin   = document.getElementById("forgotNewPin").value;
+  const phone    = normalizePhone(phoneRaw);
+
+  let ok = true;
+  if (!name)   { document.getElementById("errForgotName").classList.add("show"); ok = false; }
+  if (!phone)  { document.getElementById("errForgotPhone").classList.add("show"); ok = false; }
+  if (!/^\d{4}$/.test(newPin)) { document.getElementById("errForgotNewPin").classList.add("show"); ok = false; }
+  if (!ok) return;
+
+  const btn  = document.getElementById("forgotSubmit");
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Resetting…";
+
+  try {
+    const res = await fetch(API.RESET_PIN, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ method: "phone", name, phone, newPassword: newPin }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.message || "Reset failed");
+
+    toast("PIN reset successful ✅ Please log in", "success");
+    closeModal("forgotOverlay");
+    openAuth("login");
+  } catch (err) {
+    if (API.RESET_PIN.includes("YOUR-BACKEND")) {
+      toast("PIN reset (demo mode) — log in with your new PIN");
+      closeModal("forgotOverlay");
+      openAuth("login");
+      return;
+    }
+    toast(err.message || "Reset failed", "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = orig;
+  }
+});
+
+/* =========================================================
+   USER STATE
+   ========================================================= */
+document.getElementById("authSwitchBtn").addEventListener("click", () => {
+  openAuth(authMode === "login" ? "signup" : "login");
+});
+document.getElementById("loginBtn").addEventListener("click",  () => openAuth("login"));
+document.getElementById("signupBtn").addEventListener("click", () => openAuth("signup"));
+document.getElementById("logoutBtn").addEventListener("click", () => {
+  setUser(null);
+  toast("Logged out");
+});
+
+function setUser(u) {
+  user = u;
+  if (u) localStorage.setItem(USER_KEY, JSON.stringify(u));
+  else   localStorage.removeItem(USER_KEY);
+  refreshUserUI();
+}
+
+function refreshUserUI() {
+  const chip      = document.getElementById("userChip");
+  const loginBtn  = document.getElementById("loginBtn");
+  const signupBtn = document.getElementById("signupBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  if (user) {
+    chip.classList.add("show");
+    loginBtn.style.display  = "none";
+    signupBtn.style.display = "none";
+    logoutBtn.style.display = "inline-flex";
+    const display = user.name || user.phone || "User";
+    document.getElementById("userName").textContent = display;
+    document.getElementById("userAvatar").textContent = display.trim().charAt(0).toUpperCase();
+  } else {
+    chip.classList.remove("show");
+    loginBtn.style.display  = "inline-flex";
+    signupBtn.style.display = "inline-flex";
+    logoutBtn.style.display = "none";
+  }
+}
+
+/* =========================================================
+   BOOKS CACHING
+   ========================================================= */
+async function loadBooks() {
+  const cached = readCache();
+  if (cached) {
+    allBooks = cached;
+    document.getElementById("statBooks").textContent = allBooks.length;
+    renderBooks(allBooks);
+    fetchFreshBooks(true);
+    return;
+  }
+  await fetchFreshBooks(false);
+}
+
+function readCache() {
+  try {
+    const raw = localStorage.getItem(CACHE_KEY);
+    if (!raw) return null;
+    const { ts, data } = JSON.parse(raw);
+    if (Date.now() - ts > CACHE_TTL_MS) return null;
+    if (!Array.isArray(data) || !data.length) return null;
+    return data;
+  } catch { return null; }
+}
+
+function writeCache(data) {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch {}
+}
+
+async function fetchFreshBooks(silent) {
+  try {
+    const res = await fetch(API.BOOKS);
+    if (!res.ok) throw new Error("Network error");
+    const data = await res.json();
+    if (!Array.isArray(data) || !data.length) throw new Error("Empty");
+    allBooks = data;
+    writeCache(data);
+  } catch (e) {
+    if (!silent) {
+      const stale = (() => {
+        try { const raw = localStorage.getItem(CACHE_KEY); return raw ? JSON.parse(raw).data : null; }
+        catch { return null; }
+      })();
+      if (stale && stale.length) {
+        allBooks = stale;
+        toast("Offline mode — showing cached books");
+      } else {
+        allBooks = demoBooks();
+        toast("Using demo data — connect your Render API", "error");
+      }
+    }
+  }
+  document.getElementById("statBooks").textContent = allBooks.length;
+  renderBooks(applyFilters(false));
+}
+
+/* =========================================================
+   RENDER BOOKS
+   ========================================================= */
+function renderBooks(list) {
+  const grid = document.getElementById("bookGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="loading">📭 No books found. Try a different search.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(b => `
+    <article class="card">
+      <div class="cover">
+        ${b.coverUrl
+          ? `<img src="${b.coverUrl}" alt="" loading="lazy" onerror="this.style.display='none'">`
+          : "📘"}
+      </div>
+      <div class="body">
+        <span class="badge">Form ${b.form}</span>
+        <h4>${escapeHTML(b.title)}</h4>
+        <div class="meta">${escapeHTML(b.subject)}</div>
+        <div class="actions">
+          <button class="btn ghost" onclick="readBook('${b._id}')" aria-label="Read ${escapeHTML(b.title)}">Read</button>
+          <button class="btn solid" onclick="downloadBook('${b._id}')" aria-label="Download ${escapeHTML(b.title)} free">Download</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+/* =========================================================
+   READ
+   ========================================================= */
+function readBook(id) {
+  const book = allBooks.find(b => b._id === id);
+  if (!book) return;
+  if (!book.pdfUrl) {
+    toast("This book isn't available to read yet", "error");
+    return;
+  }
+  document.getElementById("readerTitle").textContent = book.title;
+  document.getElementById("readerFrame").src = book.pdfUrl;
+  openModal("readerOverlay");
+}
+function closeReader() {
+  document.getElementById("readerFrame").src = "";
+  closeModal("readerOverlay");
+}
+
+/* =========================================================
+   DOWNLOAD — 100% FREE, no login, no plan
+   ========================================================= */
+async function downloadBook(id) {
+  const book = allBooks.find(b => b._id === id);
+  if (!book || !book.pdfUrl) {
+    toast("This book isn't available to download yet", "error");
+    return;
+  }
+
+  const btn  = document.querySelector(`[onclick="downloadBook('${id}')"]`);
+  const orig = btn ? btn.textContent : null;
+  if (btn) { btn.disabled = true; btn.textContent = "Downloading…"; }
+
+  try {
+    // Try to fetch as blob so we can name the file nicely
+    const fileRes = await fetch(book.pdfUrl, { mode: "cors" });
+    if (!fileRes.ok) throw new Error("Fetch failed");
+
+    const blob = await fileRes.blob();
+    const objectUrl = URL.createObjectURL(blob);
+
+    const filename =
+      book.filename ||
+      `${String(book.title).replace(/[^\w\s-]/g, "").trim().replace(/\s+/g, "_")}.pdf`;
+
+    const a = document.createElement("a");
+    a.href = objectUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+
+    toast("Download complete ✅", "success");
+  } catch {
+    // If the PDF is hosted cross-origin without CORS, fall back to opening it
+    window.open(book.pdfUrl, "_blank", "noopener");
+    toast("Opened PDF in a new tab — save it from there");
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = orig; }
+  }
+}
+
+/* =========================================================
+   MODAL HELPERS
+   ========================================================= */
+function openModal(id) {
+  document.getElementById(id).classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+  if (!document.querySelector(".modal-overlay.open")) {
+    document.body.style.overflow = "";
+  }
+}
+document.querySelectorAll(".modal-overlay").forEach(ov => {
+  ov.addEventListener("click", e => {
+    if (e.target === ov) closeModal(ov.id);
+  });
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.querySelectorAll(".modal-overlay.open").forEach(m => closeModal(m.id));
+    if (document.getElementById("readerOverlay").classList.contains("open")) closeReader();
+  }
+});
+
+/* =========================================================
+   URL FILTERS
+   ========================================================= */
+function readFiltersFromURL() {
+  const p = new URLSearchParams(location.search);
+  const form    = p.get("form") || "";
+  const subject = p.get("subject") || "";
+  const q       = p.get("q") || "";
+
+  activeForm = form;
+  document.getElementById("formFilter").value    = form;
+  document.getElementById("subjectFilter").value = subject;
+  document.getElementById("search").value        = q;
+
+  document.querySelectorAll(".tab").forEach(t => {
+    const active = t.dataset.form === form;
+    t.classList.toggle("active", active);
+    t.setAttribute("aria-selected", active);
+  });
+}
+
+function writeFiltersToURL() {
+  const params = new URLSearchParams();
+  if (activeForm) params.set("form", activeForm);
+  const subject = document.getElementById("subjectFilter").value;
+  if (subject) params.set("subject", subject);
+  const q = document.getElementById("search").value.trim();
+  if (q) params.set("q", q);
+  const qs = params.toString();
+  history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+}
+
+function applyFilters(shouldRender = true) {
+  const q    = document.getElementById("search").value.toLowerCase().trim();
+  const subj = document.getElementById("subjectFilter").value;
+  const list = allBooks.filter(b =>
+    (activeForm === "" || String(b.form) === activeForm) &&
+    (!subj || b.subject === subj) &&
+    (!q || b.title.toLowerCase().includes(q) || b.subject.toLowerCase().includes(q))
+  );
+  if (shouldRender) renderBooks(list);
+  return list;
+}
+
+let filterDebounce;
+document.getElementById("search").addEventListener("input", () => {
+  clearTimeout(filterDebounce);
+  filterDebounce = setTimeout(() => { applyFilters(); writeFiltersToURL(); }, 200);
+});
+document.getElementById("subjectFilter").addEventListener("change", () => { applyFilters(); writeFiltersToURL(); });
+document.getElementById("formFilter").addEventListener("change", e => {
+  activeForm = e.target.value;
+  document.querySelectorAll(".tab").forEach(t => {
+    const active = t.dataset.form === activeForm;
+    t.classList.toggle("active", active);
+    t.setAttribute("aria-selected", active);
+  });
+  applyFilters(); writeFiltersToURL();
+});
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+  activeForm = t.dataset.form;
+  document.getElementById("formFilter").value = activeForm;
+  document.querySelectorAll(".tab").forEach(x => {
+    x.classList.remove("active");
+    x.setAttribute("aria-selected", "false");
+  });
+  t.classList.add("active");
+  t.setAttribute("aria-selected", "true");
+  applyFilters(); writeFiltersToURL();
+}));
+window.addEventListener("popstate", () => { readFiltersFromURL(); applyFilters(); });
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+let toastTimer;
+function toast(msg, type) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("error", "success");
+  if (type === "error")   t.classList.add("error");
+  if (type === "success") t.classList.add("success");
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 3500);
+}
+
+/* =========================================================
+   DEMO DATA
+   ========================================================= */
+function demoBooks() {
+  const subjects = ["English","Chichewa","Mathematics","Biology","Agriculture",
+    "Chemistry","Physics","Geography","History","Social Studies"];
+  const out = [];
+  let i = 1;
+  for (let form = 1; form <= 4; form++) {
+    for (const s of subjects) {
+      out.push({
+        _id: "demo" + i++,
+        title: `${s} Form ${form}`,
+        form, subject: s,
+        pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+        coverUrl: "",
+      });
+    }
+  }
+  return out;
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+readFiltersFromURL();
+refreshUserUI();
+loadBooks();
+</script>
+</body>
+</html>
