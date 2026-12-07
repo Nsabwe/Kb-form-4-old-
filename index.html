@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1877f2">
+
+<title>KB Yaza Brain 🧠 | Malawi Digital Library</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f0f2f5;
+  color: #1c1e21;
+  min-height: 100vh;
+}
+
+/* NAVBAR */
+.navbar {
+  background: white;
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: #1877f2;
+}
+
+.logo span {
+  color: #1c1e21;
+}
+
+.nav-label {
+  font-size: 13px;
+  color: #65676b;
+}
+
+/* MAIN */
+.container {
+  max-width: 950px;
+  margin: 55px auto;
+  padding: 15px;
+}
+
+.welcome-card {
+  background: white;
+  border-radius: 18px;
+  padding: 55px 25px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,.07);
+  animation: appear .7s ease;
+}
+
+.brain {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 22px;
+  background: #e7f0ff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 55px;
+}
+
+h1 {
+  font-size: clamp(27px, 5vw, 42px);
+  font-weight: 800;
+  margin-bottom: 15px;
+  color: #1877f2;
+}
+
+.description {
+  max-width: 600px;
+  margin: auto;
+  color: #65676b;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* FEATURES */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 35px 0;
+}
+
+.feature {
+  background: white;
+  padding: 22px 12px;
+  text-align: center;
+  border-radius: 13px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.feature-icon {
+  font-size: 30px;
+  margin-bottom: 9px;
+}
+
+.feature h3 {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.feature p {
+  color: #65676b;
+  font-size: 12px;
+}
+
+/* START BUTTON */
+.start-btn {
+  display: inline-block;
+  text-decoration: none;
+  border: none;
+  background: #1877f2;
+  color: white;
+  padding: 16px 35px;
+  min-width: 220px;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(24,119,242,.25);
+  transition: .25s;
+}
+
+.start-btn:hover {
+  background: #0866d8;
+  transform: translateY(-3px);
+}
+
+.start-btn:active {
+  transform: scale(.96);
+}
+
+/* LOADING */
+.loader {
+  display: none;
+  margin: 20px auto 0;
+}
+
+.loader.show {
+  display: block;
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+  border: 4px solid #dbeafe;
+  border-top-color: #1877f2;
+  border-radius: 50%;
+  margin: auto;
+  animation: spin .7s linear infinite;
+}
+
+.loading-text {
+  color: #1877f2;
+  font-size: 13px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: #65676b;
+  font-size: 12px;
+}
+
+/* ANIMATIONS */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+  .navbar {
+    padding: 15px;
+  }
+
+  .logo {
+    font-size: 19px;
+  }
+
+  .container {
+    margin: 25px auto;
+  }
+
+  .welcome-card {
+    padding: 40px 18px;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .feature {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .feature-icon {
+    margin: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">🧠 KB Yaza <span>Brain</span></div>
+  <div class="nav-label">Malawi Digital Library 🇲🇼</div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="container">
+
+  <section class="welcome-card">
+
+    <div class="brain">🧠</div>
+
+    <h1>Welcome to KB Yaza Brain</h1>
+
+    <p class="description">
+      Your digital secondary school library in Malawi.
+      Learn, explore and improve your knowledge with
+      educational resources for Form 1 to Form 4.
+    </p>
+
+    <div style="margin-top:30px;">
+
+      <!-- OPENS FEED.HTML ONLINE AND OFFLINE
+           WHEN BOTH FILES ARE SERVED FROM THE SAME FOLDER -->
+
+      <a
+        href="./feed.html"
+        class="start-btn"
+        id="startBtn"
+        onclick="showLoading()"
+      >
+        Start Reading →
+      </a>
+
+      <!-- LOADING ANIMATION -->
+      <div class="loader" id="loader">
+        <div class="spinner"></div>
+        <div class="loading-text">
+          Opening your library...
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+
+    <div class="feature">
+      <div class="feature-icon">📚</div>
+      <div>
+        <h3>10 Subjects</h3>
+        <p>Explore different subjects.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">🎓</div>
+      <div>
+        <h3>Form 1 – Form 4</h3>
+        <p>Resources for secondary students.</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-icon">📖</div>
+      <div>
+        <h3>Read & Learn</h3>
+        <p>Access your learning materials.</p>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 KB Yaza Brain 🧠
+  <p style="margin-top:6px;">
+    Empowering Malawi through digital education 🇲🇼
+  </p>
+</footer>
+
+<script>
+function showLoading() {
+  const loader = document.getElementById("loader");
+  const button = document.getElementById("startBtn");
+
+  loader.classList.add("show");
+  button.textContent = "Please wait...";
+}
+</script>
+
+</body>
+</html>
