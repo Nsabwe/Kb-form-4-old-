@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin — Add Book</title>
+<style>
+  body{font-family:system-ui;max-width:520px;margin:40px auto;padding:20px;background:#1a1d10;color:#f4f1e3}
+  h1{font-size:1.2rem;margin-bottom:16px}
+  label{display:block;margin-top:12px;font-size:.85rem;color:#d2ceb3}
+  input,select,button{width:100%;padding:10px;margin-top:4px;border-radius:8px;border:1px solid #333;background:#252a10;color:#f4f1e3;font-size:.9rem}
+  button{background:#4b5320;font-weight:700;cursor:pointer;margin-top:16px}
+  button:hover{background:#5a6327}
+  #log{margin-top:16px;font-size:.8rem;color:#c3b091;white-space:pre-wrap}
+  .ok{color:#7dff7d}.err{color:#ff8a8a}
+</style>
+</head>
+<body>
+<h1>📚 Add Book to KB Yaza Brain</h1>
+
+<label>Admin Key</label>
+<input id="adminKey" type="password" placeholder="ADMIN_KEY from Render">
+<label>Title</label>
+<input id="title" placeholder="Biology Form 3">
+<label>Subject</label>
+<select id="subject">
+  <option>English</option><option>Chichewa</option><option>Mathematics</option>
+  <option>Biology</option><option>Agriculture</option><option>Chemistry</option>
+  <option>Physics</option><option>Geography</option><option>History</option>
+  <option>Social Studies</option>
+</select>
+<label>Form</label>
+<select id="form"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+<label>PDF File</label>
+<input id="pdf" type="file" accept="application/pdf">
+<label>Cover Image (optional)</label>
+<input id="cover" type="file" accept="image/*">
+<button onclick="upload()">Upload to Cloudinary + Save</button>
+<div id="log"></div>
+
+<script>
+// ⚠️ CHANGE THIS to your Render backend URL
+const API = "https://server-kb-the-brain.onrender.com";
+
+async function upload() {
+  const log = document.getElementById("log");
+  const fd = new FormData();
+  fd.append("title", title.value.trim());
+  fd.append("subject", subject.value);
+  fd.append("form", form.value);
+  if (!pdf.files[0]) { log.innerHTML = '<span class="err">❌ Pick a PDF first</span>'; return; }
+  fd.append("pdf", pdf.files[0]);
+  if (cover.files[0]) fd.append("cover", cover.files[0]);
+
+  log.textContent = "⏳ Uploading… (10–30s for large PDFs)";
+  try {
+    const res = await fetch(API + "/api/admin/books", {
+      method: "POST",
+      headers: { "x-admin-key": adminKey.value.trim() },
+      body: fd,
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "Upload failed");
+    log.innerHTML = '<span class="ok">✅ Added:</span>\n' + JSON.stringify(data.book, null, 2);
+    title.value = ""; pdf.value = ""; cover.value = "";
+  } catch (e) {
+    log.innerHTML = '<span class="err">❌ ' + e.message + '</span>';
+  }
+}
+</script>
+</body>
+</html>
